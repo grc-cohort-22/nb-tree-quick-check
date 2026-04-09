@@ -1,5 +1,7 @@
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 
 public class NbQuickCheck {
 
@@ -14,6 +16,10 @@ public class NbQuickCheck {
     if(!tree.containsKey(root)) {
       return;
     }
+      System.out.println(root);
+      for(Integer child : tree.get(root)) {
+        preOrder(tree, child);
+      }
   }
 
   /**
@@ -24,7 +30,18 @@ public class NbQuickCheck {
    * @return the minimum value in the tree or Integer.MAX_VALUE if root is null
    */
   public static int minVal(Node<Integer> root) {
-    return -1;
+    int min = Integer.MAX_VALUE;
+    if (root==null) return min;
+    Queue<Node<Integer>> queue = new LinkedList<>();
+    queue.add(root);
+    while(!queue.isEmpty()) {
+      Node<Integer> current = queue.poll();
+      if(current.value < min) min = current.value;
+      for(Node<Integer> child : current.children) {
+        queue.add(child);
+      }
+    }
+    return min;
   }
   
 }
