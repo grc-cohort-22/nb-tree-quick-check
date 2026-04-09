@@ -4,15 +4,26 @@ import java.util.Map;
 public class NbQuickCheck {
 
   /**
-   * Performs a pre-order traversal of the tree, printing each node on a separate line.
+   * Performs a pre-order traversal of the tree, printing each node on a separate
+   * line.
    * Does nothing if the root is not present in the tree.
    *
    * @param tree the tree represented as a map of parent nodes to child lists
    * @param root the root node to start traversal from
    */
   public static void preOrder(Map<Integer, List<Integer>> tree, int root) {
-    if(!tree.containsKey(root)) {
+    if (!tree.containsKey(root)) {
       return;
+    }
+
+    // print current node
+    System.out.println(root);
+
+    // go through children
+    List<Integer> children = tree.get(root);
+
+    for (Integer child : children) {
+      preOrder(tree, child);
     }
   }
 
@@ -24,7 +35,23 @@ public class NbQuickCheck {
    * @return the minimum value in the tree or Integer.MAX_VALUE if root is null
    */
   public static int minVal(Node<Integer> root) {
-    return -1;
+    // base case
+    if (root == null) {
+      return Integer.MAX_VALUE;
+    }
+
+    int min = root.value;
+
+    // check all children
+    for (Node<Integer> child : root.children) {
+      int childMin = minVal(child);
+
+      if (childMin < min) {
+        min = childMin;
+      }
+    }
+
+    return min;
   }
-  
+
 }
