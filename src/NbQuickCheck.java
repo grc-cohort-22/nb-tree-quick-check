@@ -14,6 +14,16 @@ public class NbQuickCheck {
     if(!tree.containsKey(root)) {
       return;
     }
+
+    System.out.println(root);
+
+    List<Integer> children = tree.get(root);
+
+    if (children != null) {
+      for (int child : children) {
+        preOrder(tree, child);
+      }
+    }
   }
 
   /**
