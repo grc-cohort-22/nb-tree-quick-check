@@ -14,6 +14,10 @@ public class NbQuickCheck {
     if(!tree.containsKey(root)) {
       return;
     }
+    System.out.println(root);
+    for (int x : tree.get(root)) {
+      preOrder(tree, x);
+    }
   }
 
   /**
@@ -24,7 +28,15 @@ public class NbQuickCheck {
    * @return the minimum value in the tree or Integer.MAX_VALUE if root is null
    */
   public static int minVal(Node<Integer> root) {
-    return -1;
+    if (root == null) return Integer.MAX_VALUE;
+    int output = root.value;
+    for (Node<Integer> x : root.children) {
+      int y = minVal(x);
+      if (y < output) {
+        output = y;
+      }
+    }
+    return output;
   }
   
 }
