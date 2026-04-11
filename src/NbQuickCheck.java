@@ -16,7 +16,9 @@ public class NbQuickCheck {
       return;
     }
     System.out.println(root);
-    // for(Map<Integer, List<Integer>> child : )
+    for (int child : tree.get(root)) {
+      preOrder(tree, child);
+    }
 
   }
 
