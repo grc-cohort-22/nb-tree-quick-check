@@ -11,9 +11,9 @@ public class NbQuickCheck {
    * @param root the root node to start traversal from
    */
   public static void preOrder(Map<Integer, List<Integer>> tree, int root) {
-    if(!tree.containsKey(root)) {
-      return;
-    }
+    if(!tree.containsKey(root)) { return; }
+    System.out.println(root);
+    for(int child : tree.get(root)) { preOrder(tree, child); }
   }
 
   /**
@@ -24,7 +24,14 @@ public class NbQuickCheck {
    * @return the minimum value in the tree or Integer.MAX_VALUE if root is null
    */
   public static int minVal(Node<Integer> root) {
-    return -1;
+    int minimum = Integer.MAX_VALUE;
+    if(root == null) { return minimum; }
+    if(minimum > root.value) { minimum = root.value; }
+    for(Node<Integer> child : root.children) { 
+      int subMinimum = minVal(child);
+      if(subMinimum < minimum) { minimum = subMinimum; }
+    }
+    return minimum;
   }
   
 }
